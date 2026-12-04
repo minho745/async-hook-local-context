@@ -58,3 +58,10 @@ establish a context.
 - `getContext()` — returns the current context object, or `undefined`.
 - `patchContext(patch)` — merges `patch` into the current context and returns
   it. Throws if there is no active context or `patch` is not a non-null object.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
